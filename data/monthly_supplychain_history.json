@@ -1,0 +1,92 @@
+[
+  {
+    "fetched_at": "2026-12-21",
+    "period": "2026-11",
+    "items": [
+      {
+        "code": "2330",
+        "name": "台积电 TSMC",
+        "role": "晶圆代工与 CoWoS",
+        "a_share_mapping": "全产业链总闸门",
+        "period": "2026-11",
+        "rev_ntd_b": 561.91,
+        "mom_pct": -4.26,
+        "yoy_pct": 63.53,
+        "ytd_yoy_pct": 45.29,
+        "signal": "🟢 强扩张"
+      },
+      {
+        "code": "2317",
+        "name": "鸿海 Hon Hai",
+        "role": "NV 整机柜代工",
+        "a_share_mapping": "工业富联 (601138.SH)",
+        "period": "2026-11",
+        "rev_ntd_b": 1260.8,
+        "mom_pct": -3.41,
+        "yoy_pct": 49.33,
+        "ytd_yoy_pct": 41.44,
+        "signal": "🟢 强扩张"
+      },
+      {
+        "code": "2382",
+        "name": "广达 Quanta",
+        "role": "AI 服务器整机柜",
+        "a_share_mapping": "工业富联 / 浪潮信息",
+        "period": "2026-11",
+        "rev_ntd_b": 370.24,
+        "mom_pct": 4.81,
+        "yoy_pct": 91.89,
+        "ytd_yoy_pct": 99.05,
+        "signal": "🟢 强扩张"
+      },
+      {
+        "code": "6669",
+        "name": "纬颖 Wiwynn",
+        "role": "北美云厂 ASIC/GPU 服务器",
+        "a_share_mapping": "北美 CapEx 实单验证",
+        "period": "2026-11",
+        "rev_ntd_b": 171.57,
+        "mom_pct": 3.9,
+        "yoy_pct": 77.08,
+        "ytd_yoy_pct": 56.67,
+        "signal": "🟢 强扩张"
+      },
+      {
+        "code": "3017",
+        "name": "奇鋐 AVC",
+        "role": "AI 液冷散热龙头",
+        "a_share_mapping": "英维克 (002837.SZ) 直接参照",
+        "period": "2026-11",
+        "rev_ntd_b": 24.13,
+        "mom_pct": 9.18,
+        "yoy_pct": 38.82,
+        "ytd_yoy_pct": 61.88,
+        "signal": "🟢 强扩张"
+      },
+      {
+        "code": "2383",
+        "name": "台光电 EMC",
+        "role": "AI 高阶覆铜板 CCL",
+        "a_share_mapping": "沪电股份 (002463.SZ) / 胜宏科技 (300476.SZ)",
+        "period": "2026-11",
+        "rev_ntd_b": 26.51,
+        "mom_pct": 8.33,
+        "yoy_pct": 226.14,
+        "ytd_yoy_pct": 124.71,
+        "signal": "🟢 强扩张"
+      },
+      {
+        "code": "3037",
+        "name": "欣兴 Unimicron",
+        "role": "ABF 载板",
+        "a_share_mapping": "封装与高端 PCB 景气度",
+        "period": "2026-11",
+        "rev_ntd_b": 19.75,
+        "mom_pct": 4.03,
+        "yoy_pct": 71.14,
+        "ytd_yoy_pct": 43.8,
+        "signal": "🟢 强扩张"
+      }
+    ]
+  }
+]

@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026Q4–2027Q1 双方法论实盘 A/B 对照盲测驾驶舱</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tone-a {
+      background-color: color-mix(in srgb, var(--chart-1) 10%, var(--card));
+      color: color-mix(in srgb, var(--chart-1) 58%, var(--foreground));
+      border: 1px solid color-mix(in srgb, var(--chart-1) 35%, var(--border));
+    }
+    .tone-b {
+      background-color: color-mix(in srgb, var(--chart-4) 10%, var(--card));
+      color: color-mix(in srgb, var(--chart-4) 58%, var(--foreground));
+      border: 1px solid color-mix(in srgb, var(--chart-4) 35%, var(--border));
+    }
+    .tone-success {
+      background-color: color-mix(in srgb, var(--success) 10%, var(--card));
+      color: color-mix(in srgb, var(--success) 55%, var(--foreground));
+      border: 1px solid color-mix(in srgb, var(--success) 35%, var(--border));
+    }
+    .tone-warning {
+      background-color: color-mix(in srgb, var(--warning) 10%, var(--card));
+      color: color-mix(in srgb, var(--warning) 55%, var(--foreground));
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, var(--border));
+    }
+    .tone-error {
+      background-color: color-mix(in srgb, var(--error) 10%, var(--card));
+      color: color-mix(in srgb, var(--error) 58%, var(--foreground));
+      border: 1px solid color-mix(in srgb, var(--error) 35%, var(--border));
+    }
+    .tone-neutral {
+      background-color: var(--content);
+      color: var(--muted-foreground);
+      border: 1px solid var(--border);
+    }
+    .pill-btn {
+      background-color: var(--content);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .pill-btn:hover {
+      border-color: var(--primary);
+      background-color: color-mix(in srgb, var(--primary) 8%, var(--content));
+    }
+    .pill-btn.active {
+      background-color: color-mix(in srgb, var(--primary) 14%, var(--card));
+      color: color-mix(in srgb, var(--primary) 58%, var(--foreground));
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .stock-card {
+      background-color: var(--card);
+      border: 1px solid var(--card-border);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .stock-card:hover {
+      border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+    }
+    .stock-card.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--primary) 28%, transparent);
+      background-color: color-mix(in srgb, var(--primary) 4%, var(--card));
+    }
+    .thin-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background-color: color-mix(in srgb, var(--muted-foreground) 32%, transparent);
+      border-radius: 9999px;
+    }
+    input[type="number"]::-webkit-inner-spin-button { opacity: 0.7; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-3 sm:py-4 space-y-4">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-3.5 sm:px-5 sm:py-4 space-y-3">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-xl font-bold tracking-tight text-[var(--foreground)]">
+              2026Q4–2027Q1 双方法论实盘 A/B 对照盲测驾驶舱
+            </h1>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium tone-neutral">
+              8 只同股 1v1 · 3 个月实证 · 实时价格回填评测
+            </span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            基准锁定日：2026-12-18（锚定 12/17 收盘价，后续按前复权含息核算）· 对照双方：
+            <strong class="text-[var(--foreground)]">框架 A（signal-triage 产业基本面×四门风控）</strong> vs
+            <strong class="text-[var(--foreground)]">框架 B（a-share-power-game 权力结构 7 层博弈）</strong>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="btn-reset-prices" type="button" class="pill-btn px-3 py-1.5 rounded-lg text-xs font-medium">
+            重置为 T0 基准价
+          </button>
+          <button id="btn-export-json" type="button" class="pill-btn px-3 py-1.5 rounded-lg text-xs font-medium">
+            复制当前评测 JSON
+          </button>
+        </div>
+      </div>
+
+      <!-- Dual Scoreboard Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-[var(--card-border)]">
+        <!-- Portfolio A KPI -->
+        <div class="rounded-lg p-3 tone-a space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold">框架 A · signal-triage（产业基本面四门）</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">仓位 65% / 现金 35%</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-2">
+            <div>
+              <span class="text-xs text-[var(--muted-foreground)]">模拟组合净值</span>
+              <div id="kpi-nav-a" class="text-lg font-bold tabular-nums text-[var(--foreground)]">1.0000</div>
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-[var(--muted-foreground)]">区间命中 / 方向正确</span>
+              <div id="kpi-hit-a" class="text-sm font-bold tabular-nums text-[var(--foreground)]">待回填（T0 基准）</div>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">核心赌注：硬业绩与低 27E PE 穿越短期筹码摩擦，1 月预告与 Q1 驱动修复</p>
+        </div>
+
+        <!-- Portfolio B KPI -->
+        <div class="rounded-lg p-3 tone-b space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold">框架 B · a-share-power-game（权力博弈）</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">仓位 20% / 现金 80%</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-2">
+            <div>
+              <span class="text-xs text-[var(--muted-foreground)]">模拟组合净值</span>
+              <div id="kpi-nav-b" class="text-lg font-bold tabular-nums text-[var(--foreground)]">1.0000</div>
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-[var(--muted-foreground)]">区间命中 / 方向正确</span>
+              <div id="kpi-hit-b" class="text-sm font-bold tabular-nums text-[var(--foreground)]">待回填（T0 基准）</div>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">核心赌注：2.23 万亿两融 + 预告窗前严控仓位（无标的≥+50），靠低回撤与 8%–10% 止损胜出</p>
+        </div>
+
+        <!-- Milestones Card -->
+        <div class="rounded-lg p-3 bg-[var(--content)] border border-[var(--border)] space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[var(--foreground)]">三大固定验收里程碑</span>
+            <span id="kpi-lead-badge" class="text-xs px-2 py-0.5 rounded-full tone-neutral">平局（T0）</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 text-xs">
+            <div class="rounded p-1.5 bg-[var(--card)] border border-[var(--card-border)]">
+              <div class="font-bold text-[var(--foreground)]">T+1M</div>
+              <div class="text-[var(--muted-foreground)]">2027-01-19</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">预告窗中段</div>
+            </div>
+            <div class="rounded p-1.5 bg-[var(--card)] border border-[var(--card-border)]">
+              <div class="font-bold text-[var(--foreground)]">T+2M</div>
+              <div class="text-[var(--muted-foreground)]">2027-02-18</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">CapEx+BIS</div>
+            </div>
+            <div class="rounded p-1.5 bg-[var(--card)] border border-[var(--card-border)]">
+              <div class="font-bold text-[var(--foreground)]">T+3M</div>
+              <div class="text-[var(--muted-foreground)]">2027-03-18</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">终局裁决</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== SECTION 1: 8-STOCK 1v1 RANGE ARENA ==================== -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="space-y-1">
+          <h2 class="text-base font-bold text-[var(--foreground)]">
+            一、8 只同股 1v1 未来 3 个月走势预测对照 &amp; 实时收盘价回填评测
+          </h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            在右侧输入框填入任意交易日的最新收盘价（前复权），系统自动在双轨目标区间图上标出实际落点、判定框架 A/B 命中情况并重算双方净值；点击卡片下方可展开 7 层详细对比。
+          </p>
+        </div>
+
+        <div id="filter-pills" class="flex flex-wrap items-center gap-1.5 shrink-0"></div>
+      </div>
+
+      <!-- Legend -->
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--muted-foreground)] pb-2 border-b border-[var(--card-border)]">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-4 h-2.5 rounded-sm inline-block" style="background: color-mix(in srgb, var(--chart-1) 65%, transparent); border: 1px solid var(--chart-1);"></span>
+          框架 A 预测区间（signal-triage）
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-4 h-2.5 rounded-sm inline-block" style="background: color-mix(in srgb, var(--chart-4) 65%, transparent); border: 1px solid var(--chart-4);"></span>
+          框架 B 预测区间（权力博弈）
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-0.5 h-3.5 inline-block" style="background: var(--muted-foreground);"></span>
+          T0 基准价（12/17）
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full inline-block" style="background: var(--warning);"></span>
+          当前回填实盘价（动态标点）
+        </span>
+      </div>
+
+      <!-- Stock Cards Grid -->
+      <div id="stocks-arena" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== SECTION 2: SELECTED STOCK 1v1 DEEP BREAKDOWN ==================== -->
+    <section id="deep-compare" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4 scroll-mt-4">
+      <!-- Rendered dynamically -->
+    </section>
+
+    <!-- ==================== SECTION 3: DAILY REFRESH RULES & MILESTONE LEDGER ==================== -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+      <div class="space-y-1">
+        <h2 class="text-base font-bold text-[var(--foreground)]">
+          三、每日动态刷新触发协议（防事后诸葛亮铁律）
+        </h2>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          静态 T0 预测永不篡改；动态仓位仅在以下客观公开硬信号触发时按当日收盘价调仓，并记录日期与触发依据。
+        </p>
+      </div>
+
+      <div class="w-full overflow-x-auto thin-scroll">
+        <table class="w-full min-w-[780px] text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              <th class="py-2.5 px-3 font-semibold w-[20%]">客观触发事件</th>
+              <th class="py-2.5 px-3 font-semibold w-[14%]">关键时间窗</th>
+              <th class="py-2.5 px-3 font-semibold w-[33%]">框架 A（signal-triage）刷新动作</th>
+              <th class="py-2.5 px-3 font-semibold w-[33%]">框架 B（a-share-power-game）刷新动作</th>
+            </tr>
+          </thead>
+          <tbody id="refresh-rules-body" class="divide-y divide-[var(--card-border)]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2 px-1 pb-2">
+      <span>方法论实证对照研究 · 不构成具体证券投资建议 · 价格回填自动保存在本地浏览器</span>
+      <span id="toast-msg" class="font-medium text-[var(--foreground)]"></span>
+    </footer>
+  </div>
+
+  <script>
+    const AB_DATA = {
+      storageKey: "ab_benchmark_2026q4_2027q1_prices_v1",
+      stocks: [
+        {
+          id: "sieyuan",
+          ticker: "002028.SZ",
+          name: "思源电气",
+          category: "divergence",
+          categoryLabel: "🔥 核心分歧 1 号",
+          t0Price: 101.81,
+          exDivNote: "12/18 除息 10派2.00元，除息参考 101.61 元，收盘 101.36 元（回填请用前复权价）",
+          coreConflict: "硬基本面与低估值安全边际（A 看多 10%）vs 北向减持 9.35% 与股东户数增 +5.6% 的筹码摩擦（B 仅 0% 观察）",
+          frameworkA: {
+            statusLabel: "🟢 顺势分批",
+            weight: 0.10,
+            callDir: "up",
+            callLabel: "震荡缓升",
+            pctRange: [8, 20],
+            priceRange: [110, 122],
+            rationale: "2027E PE 仅 15.1–16.0x；合同负债 44.09 亿（+52.2%）覆盖 68% 存货；Q3 扣非仍 +14.57%，低两融（0.90%）向下空间极小。",
+            redline: "合同负债连降两季且 YoY<+10%，或单季毛利率跌破 28%。"
+          },
+          frameworkB: {
+            score: 8.80,
+            zone: "中性/矛盾区（-24~+24）",
+            veto: null,
+            weight: 0.00,
+            callDir: "flat",
+            callLabel: "箱体磨底偏弱",
+            pctRange: [-8, 6],
+            priceRange: [93, 108],
+            layers: [
+              { name: "规则信号", w: 30, raw: 1.0 },
+              { name: "国家队资金", w: 25, raw: 0.0 },
+              { name: "产业资本", w: 20, raw: 1.5 },
+              { name: "机构行为", w: 12, raw: -1.5 },
+              { name: "微观情绪", w: 5, raw: -1.5 },
+              { name: "盘面数据", w: 3, raw: -1.0 },
+              { name: "公司基本面", w: 5, raw: 2.5 }
+            ],
+            rationale: "电网逻辑成立但缺新增国家级催化；北向 Q3 减持 1,453 万股、股东户数升至 6.34 万户，放量站稳 105 元前不耗时间成本。",
+            stopRule: "当前空仓（0%）；若后续试错建仓，单票浮亏 8%–10% 无条件止损。"
+          }
+        },
+        {
+          id: "wus",
+          ticker: "002463.SZ",
+          name: "沪电股份",
+          category: "divergence",
+          categoryLabel: "🔥 仓位分歧 2 号",
+          t0Price: 82.63,
+          exDivNote: "12/17 收盘 82.63 元（+3.90%），总市值 1,598.4 亿",
+          coreConflict: "业绩爆发主升重仓（A 给 18% 核心仓）vs 成长股缺乏国家队直接托底的谨慎轻仓（B 仅给 5% 试错）",
+          frameworkA: {
+            statusLabel: "🟢 顺势分批",
+            weight: 0.18,
+            callDir: "up",
+            callLabel: "主升领先",
+            pctRange: [15, 30],
+            priceRange: [95, 107],
+            rationale: "Q3 扣非 +159.5%、毛利率 44.02%，2027E PE 仅 13.1x；台系上游 EMC 11 月营收 +226% 硬验证，1 月预告催化最强。",
+            redline: "台系 EMC/金像电月报连续两月环降 >10% 且单季毛利率跌破 38%。"
+          },
+          frameworkB: {
+            score: 25.80,
+            zone: "偏有利（+25~+49）",
+            veto: null,
+            weight: 0.05,
+            callDir: "up",
+            callLabel: "温和偏强但多波折",
+            pctRange: [5, 18],
+            priceRange: [87, 98],
+            layers: [
+              { name: "规则信号", w: 30, raw: 1.0 },
+              { name: "国家队资金", w: 25, raw: 0.0 },
+              { name: "产业资本", w: 20, raw: 2.5 },
+              { name: "机构行为", w: 12, raw: 1.5 },
+              { name: "微观情绪", w: 5, raw: 0.5 },
+              { name: "盘面数据", w: 3, raw: 2.0 },
+              { name: "公司基本面", w: 5, raw: 4.5 }
+            ],
+            rationale: "基本面（+4.5）与低两融（2.6%）占优，但国家队资金对科技成长股不直接托底，总分刚过 +25 门槛，仅给 5% 小仓试错。",
+            stopRule: "刚性止损线：74.37 元（-10%）/ 警戒减半 76.02 元（-8%）。"
+          }
+        },
+        {
+          id: "fii",
+          ticker: "601138.SH",
+          name: "工业富联",
+          category: "consensus_bull",
+          categoryLabel: "🤝 双多共振底仓",
+          t0Price: 38.68,
+          exDivNote: "12/17 收盘 38.68 元（+2.41%），总市值 7,675.7 亿；员工持股成本 40.20 元",
+          coreConflict: "两套框架最一致看好的权重底仓，检验共振标的在 3 个月里的胜率与稳健度",
+          frameworkA: {
+            statusLabel: "🟢 顺势分批",
+            weight: 0.16,
+            callDir: "up",
+            callLabel: "稳健上行",
+            pctRange: [12, 25],
+            priceRange: [43, 48],
+            rationale: "2027E PE 仅 9.2x；Q3 扣非 +64.8%，母公司鸿海 11 月营收破 10 兆新台币历史新高，Rubin 整机柜核心受益。",
+            redline: "鸿海/广达月度营收连续两季放缓至 <+15% 或北美云厂下修 27 CapEx。"
+          },
+          frameworkB: {
+            score: 41.20,
+            zone: "偏有利（+25~+49）",
+            veto: null,
+            weight: 0.08,
+            callDir: "up",
+            callLabel: "稳健偏多、回撤可控",
+            pctRange: [8, 20],
+            priceRange: [42, 46],
+            layers: [
+              { name: "规则信号", w: 30, raw: 1.5 },
+              { name: "国家队资金", w: 25, raw: 1.5 },
+              { name: "产业资本", w: 20, raw: 3.5 },
+              { name: "机构行为", w: 12, raw: 2.0 },
+              { name: "微观情绪", w: 5, raw: 1.0 },
+              { name: "盘面数据", w: 3, raw: 1.5 },
+              { name: "公司基本面", w: 5, raw: 4.0 }
+            ],
+            rationale: "8 只中框架 B 得分最高（+41.20）：大盘权重享国家队间接托底 + 19.99 亿员工持股（40.20 元）强安全垫 + 0.7% 极低两融。",
+            stopRule: "刚性止损线：34.81 元（-10%）；盈利达 20%（46.42 元）减仓 1/3。"
+          }
+        },
+        {
+          id: "desaysv",
+          ticker: "002920.SZ",
+          name: "德赛西威",
+          category: "consensus_bull",
+          categoryLabel: "🤝 政策+基本面共振",
+          t0Price: 79.96,
+          exDivNote: "12/17 收盘 79.96 元（-0.86%），总市值 477.4 亿；国标 GB 47955 于 2027-01-01 生效",
+          coreConflict: "检验第一层强制国标政策催化 + 第三层二股东终止减持的共振兑现力",
+          frameworkA: {
+            statusLabel: "🟢 顺势分批",
+            weight: 0.16,
+            callDir: "up",
+            callLabel: "估值修复",
+            pctRange: [12, 25],
+            priceRange: [90, 100],
+            rationale: "年内回撤 -30%+ 后 2027E PE 仅 14.5x；26–30% 真实高阶智驾域控收入，直接吃 1/1 国标 GB 47955 强制落地红利。",
+            redline: "2027Q1 存货（98.47 亿）未随营收去化且单季毛利率跌破 17.5%。"
+          },
+          frameworkB: {
+            score: 39.70,
+            zone: "偏有利（+25~+49）",
+            veto: null,
+            weight: 0.07,
+            callDir: "up",
+            callLabel: "政策催化走强",
+            pctRange: [10, 22],
+            priceRange: [88, 98],
+            layers: [
+              { name: "规则信号", w: 30, raw: 3.5 },
+              { name: "国家队资金", w: 25, raw: 0.0 },
+              { name: "产业资本", w: 20, raw: 3.0 },
+              { name: "机构行为", w: 12, raw: 1.0 },
+              { name: "微观情绪", w: 5, raw: 1.0 },
+              { name: "盘面数据", w: 3, raw: 0.5 },
+              { name: "公司基本面", w: 5, raw: 3.0 }
+            ],
+            rationale: "第一层规则信号（国标强制生效 +3.5）与第三层产业资本（二股东终止 3% 减持且 0 股卖出 +3.0）双高权重同频拉升。",
+            stopRule: "刚性止损线：71.96 元（-10%）；盈利达 20%（95.95 元）减仓 1/3。"
+          }
+        },
+        {
+          id: "innolight",
+          ticker: "300308.SZ",
+          name: "中际旭创",
+          category: "divergence",
+          categoryLabel: "🔥 超跌博弈分歧 3 号",
+          t0Price: 457.99,
+          exDivNote: "12/17 收盘 457.99 元（+2.92%），总市值 5,368.8 亿；年内无拆股，较 6 月高点实跌 -67%",
+          coreConflict: "极致低 PE + 20–40 亿回购左侧试探（A 给 5%）vs 美国 FCC 规则压制抵消回购暂不上桌（B 给 0%）",
+          frameworkA: {
+            statusLabel: "🟠 事件博弈",
+            weight: 0.05,
+            callDir: "swing",
+            callLabel: "宽幅震荡偏弹性",
+            pctRange: [-12, 25],
+            priceRange: [400, 570],
+            rationale: "2027E PE 仅 7.6–8.8x，Q3 扣非 +190%、毛利率 46.61%，叠加 20–40 亿回购注销；赔率极高但受 FCC 规则压制仅轻仓 5%。",
+            redline: "FCC 落地严厉 BOM 限制或北美云厂 27 CapEx 下修、单季毛利率跌破 40%。"
+          },
+          frameworkB: {
+            score: 5.20,
+            zone: "中性/矛盾区（-24~+24）",
+            veto: null,
+            weight: 0.00,
+            callDir: "flat",
+            callLabel: "弱势筑底暂观望",
+            pctRange: [-15, 10],
+            priceRange: [390, 505],
+            layers: [
+              { name: "规则信号", w: 30, raw: -1.5 },
+              { name: "国家队资金", w: 25, raw: 0.0 },
+              { name: "产业资本", w: 20, raw: 3.5 },
+              { name: "机构行为", w: 12, raw: -1.0 },
+              { name: "微观情绪", w: 5, raw: -0.5 },
+              { name: "盘面数据", w: 3, raw: -1.5 },
+              { name: "公司基本面", w: 5, raw: 4.0 }
+            ],
+            rationale: "产业资本 20–40 亿回购（+3.5）极强，但被第一层海外政策规则压制（-1.5，30% 权重）和弱盘面抵消，总分仅 +5.20 不上桌。",
+            stopRule: "当前空仓（0%）；等政策靴子落地且放量扭转跌势使总分 ≥+25 再看。"
+          }
+        },
+        {
+          id: "victory",
+          ticker: "300476.SZ",
+          name: "胜宏科技",
+          category: "risk_control",
+          categoryLabel: "🛡️ 高两融预警对照",
+          t0Price: 131.50,
+          exDivNote: "12/17 收盘 131.50 元（+1.68%），总市值 1,292.4 亿；融资占流通盘 8.16%–8.21% 全池最高",
+          coreConflict: "两套框架均预警 1 月预告缺口与 8.2% 高两融，检验回调幅度与后续买点捕捉力",
+          frameworkA: {
+            statusLabel: "🟡 回踩等待",
+            weight: 0.00,
+            callDir: "down",
+            callLabel: "先抑后扬/预告承压",
+            pctRange: [-20, 5],
+            priceRange: [105, 125],
+            rationale: "9M 净利 33.84 亿（扣非 36.94 亿）远低于旧一致预期 74 亿（真实 26E PE 23.5–25.8x），叠加 8.2% 两融，等 1 月预告出清回踩至 100–115 元。",
+            redline: "Q4 扣非同比转负或 1 月预告后融资占流通比仍居 7% 以上。"
+          },
+          frameworkB: {
+            score: -9.00,
+            zone: "中性偏空（-24~+24）",
+            veto: null,
+            weight: 0.00,
+            callDir: "down",
+            callLabel: "明显承压回调",
+            pctRange: [-25, -5],
+            priceRange: [98, 125],
+            layers: [
+              { name: "规则信号", w: 30, raw: 0.5 },
+              { name: "国家队资金", w: 25, raw: -0.5 },
+              { name: "产业资本", w: 20, raw: 0.5 },
+              { name: "机构行为", w: 12, raw: -3.5 },
+              { name: "微观情绪", w: 5, raw: -3.0 },
+              { name: "盘面数据", w: 3, raw: -1.0 },
+              { name: "公司基本面", w: 5, raw: 0.5 }
+            ],
+            rationale: "8.2% 融资拥挤度在 1 月预告暴雷窗极易触发负反馈踩踏，机构与微观双负分拉低总分至 -9.00，坚决空仓等待杠杆出清。",
+            stopRule: "当前空仓（0%）；未见融资盘回落至 <5% 严禁左侧抄底。"
+          }
+        },
+        {
+          id: "cambricon",
+          ticker: "688256.SH",
+          name: "寒武纪",
+          category: "divergence",
+          categoryLabel: "🔥 规则 vs 估值分歧 4 号",
+          t0Price: 947.09,
+          exDivNote: "12/17 收盘 947.09 元，总市值 5,951 亿；2026 股权激励硬门槛营收 ≥135 亿（需 Q4 ≥39.74 亿）",
+          coreConflict: "国产自主政策强利好 vs 6,000 亿市值/102x PE/超百亿融资盘与 2.28 亿微薄现金流",
+          frameworkA: {
+            statusLabel: "🟡 回踩等待",
+            weight: 0.00,
+            callDir: "swing",
+            callLabel: "高位剧震等去化",
+            pctRange: [-20, 15],
+            priceRange: [760, 1090],
+            rationale: "147.09 亿存货+预付款亟需验证去化与现金回笼（9M OCF 仅 2.28 亿，Q3 -0.84 亿），等回踩 750–820 元且 Q4 营收达标 ≥39.74 亿。",
+            redline: "2026 全年营收低于 135 亿激励门槛，或 Q4 OCF 持续恶化且存货减值。"
+          },
+          frameworkB: {
+            score: 19.10,
+            zone: "一票否决（禁止进场）",
+            veto: "触发估值闸门/高两融极端博弈风险（26E 102x PE，融资余额 >100 亿）",
+            weight: 0.00,
+            callDir: "down",
+            callLabel: "高估高波动、坚决不上桌",
+            pctRange: [-25, 10],
+            priceRange: [710, 1040],
+            layers: [
+              { name: "规则信号", w: 30, raw: 3.5 },
+              { name: "国家队资金", w: 25, raw: -0.5 },
+              { name: "产业资本", w: 20, raw: 2.0 },
+              { name: "机构行为", w: 12, raw: -2.5 },
+              { name: "微观情绪", w: 5, raw: -2.5 },
+              { name: "盘面数据", w: 3, raw: -1.5 },
+              { name: "公司基本面", w: 5, raw: 2.0 }
+            ],
+            rationale: "虽享国产规则强利好（+3.5）和股权激励约束（+2.0），但直接触发第七部分“估值历史 90% 高位闸门”，无条件一票否决空仓。",
+            stopRule: "一票否决（0%）；仅估值消化至历史合理带且两融去化后解除否决。"
+          }
+        },
+        {
+          id: "envicool",
+          ticker: "002837.SZ",
+          name: "英维克",
+          category: "risk_control",
+          categoryLabel: "🛡️ 双红灯避雷对照",
+          t0Price: 35.43,
+          exDivNote: "12/17 收盘 35.43 元，总市值 453.3 亿（6/1 实施 10转3派1.7 后前复权已跌 -62%，但真实 26E PE 仍 70–82x）",
+          coreConflict: "检验“跌超 60% ≠ 便宜”的 1 月业绩预告排雷能力（两套框架均 0% 坚决回避）",
+          frameworkA: {
+            statusLabel: "🔴 回避警示",
+            weight: 0.00,
+            callDir: "down",
+            callLabel: "1 月预告二次杀估值",
+            pctRange: [-25, -5],
+            priceRange: [26, 33],
+            rationale: "9M 净利 3.69 亿（-7.6%）vs 陈旧一致预期 10 亿存在算术级暴雷缺口，真实 26E PE 70–82x + 6.35% 融资盘，严避 1 月预告。",
+            redline: "仅当预告出清、真实前瞻 PE ≤35x 且单季毛利率重返 ≥30%、扣非 ≥+40% 才重新评估。"
+          },
+          frameworkB: {
+            score: -14.90,
+            zone: "一票否决（禁止进场）",
+            veto: "触发估值闸门（真实 26E PE 70–82x + 6.35% 高融资未出清）",
+            weight: 0.00,
+            callDir: "down",
+            callLabel: "坚决空仓回避",
+            pctRange: [-30, -10],
+            priceRange: [25, 32],
+            layers: [
+              { name: "规则信号", w: 30, raw: 0.5 },
+              { name: "国家队资金", w: 25, raw: -0.5 },
+              { name: "产业资本", w: 20, raw: 0.0 },
+              { name: "机构行为", w: 12, raw: -3.5 },
+              { name: "微观情绪", w: 5, raw: -2.5 },
+              { name: "盘面数据", w: 3, raw: -2.5 },
+              { name: "公司基本面", w: 5, raw: -3.0 }
+            ],
+            rationale: "禁忌第 10 条“不因为跌多了就买入”经典教材：高融资套牢盘未出清 + 真实估值仍处高位，总分 -14.90 且触发估值否决。",
+            stopRule: "一票否决（0%）；坚决不接飞刀。"
+          }
+        }
+      ],
+      refreshRules: [
+        {
+          event: "PJM 29/30 拍卖 / 海关变压器出口",
+          window: "2026-12-22 起",
+          actionA: "拍卖价继续顶格 $337.83 → 坚守思源电气 10% 仓位；出口转负则按红线减半",
+          actionB: "不单凭基本面加仓；仅在思源放量站稳 105 元且筹码/机构转向时上调评分"
+        },
+        {
+          event: "台系核心供应链月度营收",
+          window: "每月 10 日",
+          actionA: "EMC/鸿海/广达高增 → 巩固沪电/工业富联；连续两月环降 >10% 则触发减仓",
+          actionB: "仅微调第七层基本面（5% 权重），不单独推翻前三层总仓位上限"
+        },
+        {
+          event: "2026 年报业绩预告暴雷/超预期",
+          window: "2027-01-15 ~ 01-31",
+          actionA: "胜宏/英维克暴雷砸至目标 PE + 扣非企稳 → 触发建仓；持仓股不及预期按红线止损",
+          actionB: "持仓股浮亏触 8%–10% 无条件止损；暴雷股须等两融 <4% 且解除估值否决才看"
+        },
+        {
+          event: "北美四大云厂 27 CapEx & BIS 宽限期截止",
+          window: "2027-01 下旬 ~ 02-17",
+          actionA: "北美 CapEx 上修且 FCC 缓释 → 中际加至 10%；CapEx 下修 ≥10% → 全面砍出海链",
+          actionB: "若宽基 ETF 放量净申购 + 政策强刺激使总分破 +50 → 总仓位由 20% 放开至 30%"
+        },
+        {
+          event: "盘后法定公告（减持 / 回购 / 除权）",
+          window: "每日 17:00",
+          actionA: "校验是否触及证伪红线或筹码拥挤度阈值，结合估值门决定调仓",
+          actionB: "大股东大额减持公告立即减半仓；清仓式减持直接清仓；大额回购注销上调第三层"
+        }
+      ]
+    };
+
+    const state = {
+      filter: "all",
+      selectedId: "sieyuan",
+      livePrices: {}
+    };
+
+    /* CLOUD_SNAPSHOT_START */
+    const CLOUD_SNAPSHOT = {"tradeDate": "2026-12-21", "prices": {"sieyuan": 105.36, "wus": 80.66, "fii": 38.99, "desaysv": 81.38, "innolight": 445.58, "victory": 128.54, "cambricon": 916.45, "envicool": 34.51}, "navA": 1.002, "navB": 1.0007};
+    /* CLOUD_SNAPSHOT_END */
+
+    function loadSavedPrices() {
+      if (typeof CLOUD_SNAPSHOT !== "undefined" && CLOUD_SNAPSHOT && CLOUD_SNAPSHOT.prices) {
+        Object.assign(state.livePrices, CLOUD_SNAPSHOT.prices);
+      }
+      try {
+        const savedDate = localStorage.getItem(AB_DATA.storageKey + "_date");
+        const raw = localStorage.getItem(AB_DATA.storageKey);
+        if (raw && (!CLOUD_SNAPSHOT || savedDate === CLOUD_SNAPSHOT.tradeDate)) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") Object.assign(state.livePrices, parsed);
+        }
+      } catch (e) {}
+      AB_DATA.stocks.forEach(s => {
+        if (typeof state.livePrices[s.id] !== "number" || !isFinite(state.livePrices[s.id]) || state.livePrices[s.id] <= 0) {
+          state.livePrices[s.id] = s.t0Price;
+        }
+      });
+    }
+
+    function savePrices() {
+      try {
+        localStorage.setItem(AB_DATA.storageKey, JSON.stringify(state.livePrices));
+        if (typeof CLOUD_SNAPSHOT !== "undefined" && CLOUD_SNAPSHOT) localStorage.setItem(AB_DATA.storageKey + "_date", CLOUD_SNAPSHOT.tradeDate);
+      } catch (e) {}
+    }
+
+    function isModifiedAny() {
+      return AB_DATA.stocks.some(s => Math.abs(state.livePrices[s.id] - s.t0Price) > 0.001);
+    }
+
+    function evalStockFramework(stock, fwKey, livePrice) {
+      const fw = stock[fwKey];
+      const retPct = ((livePrice - stock.t0Price) / stock.t0Price) * 100;
+      const inRange = livePrice >= fw.priceRange[0] && livePrice <= fw.priceRange[1];
+      let dirHit = false;
+      if (fw.callDir === "up") dirHit = retPct > 2;
+      else if (fw.callDir === "down") dirHit = retPct < -2;
+      else if (fw.callDir === "flat") dirHit = retPct >= -8 && retPct <= 6;
+      else if (fw.callDir === "swing") dirHit = inRange;
+      const stopTriggered = fwKey === "frameworkB" && fw.weight > 0 && retPct <= -10;
+      return { retPct, inRange, dirHit, stopTriggered };
+    }
+
+    function computeScoreboard() {
+      const changed = isModifiedAny();
+      let navA = 1.0, navB = 1.0;
+      let hitRangeA = 0, hitDirA = 0, hitRangeB = 0, hitDirB = 0;
+
+      AB_DATA.stocks.forEach(s => {
+        const lp = state.livePrices[s.id];
+        const rawRet = (lp - s.t0Price) / s.t0Price;
+        navA += s.frameworkA.weight * rawRet;
+        // Framework B applies -10% hard stop cap on held positions
+        const bRet = s.frameworkB.weight > 0 ? Math.max(rawRet, -0.10) : 0;
+        navB += s.frameworkB.weight * bRet;
+
+        const ea = evalStockFramework(s, "frameworkA", lp);
+        const eb = evalStockFramework(s, "frameworkB", lp);
+        if (ea.inRange) hitRangeA++;
+        if (ea.dirHit) hitDirA++;
+        if (eb.inRange) hitRangeB++;
+        if (eb.dirHit) hitDirB++;
+      });
+
+      const retA = (navA - 1) * 100;
+      const retB = (navB - 1) * 100;
+      document.getElementById("kpi-nav-a").textContent = `${navA.toFixed(4)} (${retA >= 0 ? "+" : ""}${retA.toFixed(2)}%)`;
+      document.getElementById("kpi-nav-b").textContent = `${navB.toFixed(4)} (${retB >= 0 ? "+" : ""}${retB.toFixed(2)}%)`;
+
+      if (!changed) {
+        document.getElementById("kpi-hit-a").textContent = "待回填（T0 基准）";
+        document.getElementById("kpi-hit-b").textContent = "待回填（T0 基准）";
+        const lb = document.getElementById("kpi-lead-badge");
+        lb.className = "text-xs px-2 py-0.5 rounded-full tone-neutral";
+        lb.textContent = "平局（T0 基准）";
+      } else {
+        document.getElementById("kpi-hit-a").textContent = `区间 ${hitRangeA}/8 · 方向 ${hitDirA}/8`;
+        document.getElementById("kpi-hit-b").textContent = `区间 ${hitRangeB}/8 · 方向 ${hitDirB}/8`;
+        const lb = document.getElementById("kpi-lead-badge");
+        if (Math.abs(navA - navB) < 0.0005 && hitRangeA === hitRangeB) {
+          lb.className = "text-xs px-2 py-0.5 rounded-full tone-neutral";
+          lb.textContent = "双方胶着";
+        } else if (navA > navB) {
+          lb.className = "text-xs px-2 py-0.5 rounded-full tone-a font-semibold";
+          lb.textContent = `净值领先：框架 A (+${(retA - retB).toFixed(2)}pp)`;
+        } else {
+          lb.className = "text-xs px-2 py-0.5 rounded-full tone-b font-semibold";
+          lb.textContent = `净值领先：框架 B (+${(retB - retA).toFixed(2)}pp)`;
+        }
+      }
+    }
+
+    function renderFilters() {
+      const filters = [
+        { id: "all", label: "全部 8 股" },
+        { id: "divergence", label: "🔥 4 只核心分歧股" },
+        { id: "consensus_bull", label: "🤝 双多共振 (2)" },
+        { id: "risk_control", label: "🛡️ 预警避雷对照 (2)" }
+      ];
+      const box = document.getElementById("filter-pills");
+      box.innerHTML = filters.map(f => `
+        <button type="button" data-filter="${f.id}" class="pill-btn px-3 py-1 rounded-full text-xs ${state.filter === f.id ? "active" : ""}">
+          ${f.label}
+        </button>
+      `).join("");
+      box.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.filter = btn.dataset.filter;
+          renderAll();
+        });
+      });
+    }
+
+    function buildRangeBarHtml(stock, livePrice) {
+      const minBound = Math.min(stock.frameworkA.priceRange[0], stock.frameworkB.priceRange[0], stock.t0Price, livePrice) * 0.94;
+      const maxBound = Math.max(stock.frameworkA.priceRange[1], stock.frameworkB.priceRange[1], stock.t0Price, livePrice) * 1.06;
+      const span = Math.max(1, maxBound - minBound);
+      const pos = v => Math.max(0, Math.min(100, ((v - minBound) / span) * 100));
+
+      const aL = pos(stock.frameworkA.priceRange[0]);
+      const aW = Math.max(3, pos(stock.frameworkA.priceRange[1]) - aL);
+      const bL = pos(stock.frameworkB.priceRange[0]);
+      const bW = Math.max(3, pos(stock.frameworkB.priceRange[1]) - bL);
+      const t0Pos = pos(stock.t0Price);
+      const livePos = pos(livePrice);
+      const moved = Math.abs(livePrice - stock.t0Price) > 0.001;
+
+      return `
+        <div class="relative w-full py-2 select-none">
+          <!-- Track background -->
+          <div class="relative h-14 rounded-lg bg-[var(--content)] border border-[var(--card-border)] px-2">
+            <!-- T0 Anchor Line -->
+            <div class="absolute top-1 bottom-1 w-0.5 z-10" style="left: ${t0Pos.toFixed(2)}%; background: var(--muted-foreground);"></div>
+
+            <!-- Framework A Range Bar (Top Row) -->
+            <div class="absolute top-2.5 h-3.5 rounded" style="left: ${aL.toFixed(2)}%; width: ${aW.toFixed(2)}%; background: color-mix(in srgb, var(--chart-1) 42%, transparent); border: 1.5px solid var(--chart-1);"></div>
+
+            <!-- Framework B Range Bar (Bottom Row) -->
+            <div class="absolute bottom-2.5 h-3.5 rounded" style="left: ${bL.toFixed(2)}%; width: ${bW.toFixed(2)}%; background: color-mix(in srgb, var(--chart-4) 42%, transparent); border: 1.5px solid var(--chart-4);"></div>
+
+            <!-- Live Price Marker -->
+            ${moved ? `
+              <div class="absolute top-0 bottom-0 w-0.5 z-20" style="left: ${livePos.toFixed(2)}%; background: var(--warning);"></div>
+              <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full z-30 border-2 border-[var(--card)]" style="left: ${livePos.toFixed(2)}%; background: var(--warning);"></div>
+            ` : ""}
+          </div>
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] mt-1 tabular-nums">
+            <span>${minBound.toFixed(1)} 元</span>
+            <span>T0: ${stock.t0Price.toFixed(2)} 元${moved ? ` · 实盘: ${livePrice.toFixed(2)} 元` : ""}</span>
+            <span>${maxBound.toFixed(1)} 元</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderArena() {
+      const list = AB_DATA.stocks.filter(s => state.filter === "all" || s.category === state.filter);
+      const container = document.getElementById("stocks-arena");
+      const changed = isModifiedAny();
+
+      container.innerHTML = list.map(s => {
+        const lp = state.livePrices[s.id];
+        const ea = evalStockFramework(s, "frameworkA", lp);
+        const eb = evalStockFramework(s, "frameworkB", lp);
+        const retStr = `${ea.retPct >= 0 ? "+" : ""}${ea.retPct.toFixed(2)}%`;
+        const isSel = state.selectedId === s.id;
+        const moved = Math.abs(lp - s.t0Price) > 0.001;
+
+        const badgeA = !moved ? `<span class="text-xs px-2 py-0.5 rounded tone-a">仓位 ${Math.round(s.frameworkA.weight * 100)}%</span>`
+          : (ea.inRange ? `<span class="text-xs px-2 py-0.5 rounded tone-success font-semibold">✓ 命中区间</span>` : `<span class="text-xs px-2 py-0.5 rounded tone-warning">区间外</span>`);
+        const badgeB = !moved ? `<span class="text-xs px-2 py-0.5 rounded tone-b">总分 ${s.frameworkB.score >= 0 ? "+" : ""}${s.frameworkB.score.toFixed(1)} · 仓位 ${Math.round(s.frameworkB.weight * 100)}%</span>`
+          : (eb.stopTriggered ? `<span class="text-xs px-2 py-0.5 rounded tone-error font-semibold">🛑 触发-10%止损</span>`
+            : (eb.inRange ? `<span class="text-xs px-2 py-0.5 rounded tone-success font-semibold">✓ 命中区间</span>` : `<span class="text-xs px-2 py-0.5 rounded tone-warning">区间外</span>`));
+
+        return `
+          <div class="stock-card rounded-xl p-3.5 sm:p-4 space-y-3 ${isSel ? "selected" : ""}" data-stock-card="${s.id}">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+              <!-- Stock Identity -->
+              <div class="space-y-1 min-w-0 xl:w-[22%] shrink-0 cursor-pointer" data-select-stock="${s.id}">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-sm font-bold text-[var(--foreground)]">${s.name}</span>
+                  <span class="text-xs font-mono text-[var(--muted-foreground)]">${s.ticker}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs px-2 py-0.5 rounded-full tone-neutral">${s.categoryLabel}</span>
+                  ${s.frameworkB.veto ? `<span class="text-xs px-2 py-0.5 rounded-full tone-error">B 一票否决</span>` : ""}
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] tabular-nums">
+                  T0: <strong class="text-[var(--foreground)]">${s.t0Price.toFixed(2)} 元</strong>
+                  ${moved ? ` → <strong style="color: ${ea.retPct >= 0 ? "var(--success)" : "var(--error)"};">${retStr}</strong>` : ""}
+                </div>
+              </div>
+
+              <!-- 1v1 Predictions & Range Bar -->
+              <div class="flex-1 min-w-0 space-y-2 cursor-pointer" data-select-stock="${s.id}">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                  <div class="rounded-lg px-2.5 py-2 tone-a flex flex-col gap-1">
+                    <div class="flex items-center justify-between gap-1.5">
+                      <span class="font-bold">框架 A · ${s.frameworkA.callLabel}</span>
+                      ${badgeA}
+                    </div>
+                    <div class="tabular-nums text-[var(--foreground)]">
+                      目标：<strong>${s.frameworkA.priceRange[0]}–${s.frameworkA.priceRange[1]} 元</strong>
+                      <span class="text-[var(--muted-foreground)]">(${s.frameworkA.pctRange[0] > 0 ? "+" : ""}${s.frameworkA.pctRange[0]}% ~ ${s.frameworkA.pctRange[1] > 0 ? "+" : ""}${s.frameworkA.pctRange[1]}%)</span>
+                    </div>
+                  </div>
+                  <div class="rounded-lg px-2.5 py-2 tone-b flex flex-col gap-1">
+                    <div class="flex items-center justify-between gap-1.5">
+                      <span class="font-bold">框架 B · ${s.frameworkB.callLabel}</span>
+                      ${badgeB}
+                    </div>
+                    <div class="tabular-nums text-[var(--foreground)]">
+                      目标：<strong>${s.frameworkB.priceRange[0]}–${s.frameworkB.priceRange[1]} 元</strong>
+                      <span class="text-[var(--muted-foreground)]">(${s.frameworkB.pctRange[0] > 0 ? "+" : ""}${s.frameworkB.pctRange[0]}% ~ ${s.frameworkB.pctRange[1] > 0 ? "+" : ""}${s.frameworkB.pctRange[1]}%)</span>
+                    </div>
+                  </div>
+                </div>
+                ${buildRangeBarHtml(s, lp)}
+              </div>
+
+              <!-- Live Price Input -->
+              <div class="xl:w-[190px] shrink-0 flex flex-row xl:flex-col items-center xl:items-stretch justify-between gap-2 pt-2 xl:pt-0 border-t xl:border-t-0 xl:border-l border-[var(--card-border)] xl:pl-3">
+                <label class="text-xs text-[var(--muted-foreground)] font-medium">
+                  回填最新价（元）
+                </label>
+                <div class="flex items-center gap-1.5">
+                  <input type="number" step="0.01" min="0.01" value="${lp.toFixed(2)}" data-price-input="${s.id}"
+                    class="w-28 xl:w-full px-2.5 py-1.5 rounded-lg text-xs font-mono tabular-nums bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+                </div>
+                <button type="button" data-select-stock="${s.id}"
+                  class="pill-btn px-2.5 py-1 rounded-lg text-xs text-center ${isSel ? "active" : ""}">
+                  ${isSel ? "正在查看 1v1 拆解" : "查看 7 层拆解 ↓"}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-select-stock]").forEach(el => {
+        el.addEventListener("click", () => {
+          state.selectedId = el.dataset.selectStock;
+          renderArena();
+          renderDeepCompare();
+        });
+      });
+
+      container.querySelectorAll("[data-price-input]").forEach(inp => {
+        inp.addEventListener("change", () => {
+          const val = parseFloat(inp.value);
+          if (isFinite(val) && val > 0) {
+            state.livePrices[inp.dataset.priceInput] = val;
+            savePrices();
+            computeScoreboard();
+            renderArena();
+            renderDeepCompare();
+          }
+        });
+      });
+    }
+
+    function renderDeepCompare() {
+      const s = AB_DATA.stocks.find(x => x.id === state.selectedId) || AB_DATA.stocks[0];
+      const lp = state.livePrices[s.id];
+      const retPct = ((lp - s.t0Price) / s.t0Price) * 100;
+      const box = document.getElementById("deep-compare");
+
+      const layerBars = s.frameworkB.layers.map(l => {
+        const contrib = l.raw * (l.w / 100) * 20;
+        const pct = Math.min(100, (Math.abs(l.raw) / 5) * 100);
+        const barColor = l.raw > 0 ? "var(--success)" : (l.raw < 0 ? "var(--error)" : "var(--muted-foreground)");
+        return `
+          <div class="grid grid-cols-12 items-center gap-2 text-xs">
+            <div class="col-span-4 text-[var(--foreground)] truncate">${l.name} <span class="text-[var(--muted-foreground)]">(${l.w}%)</span></div>
+            <div class="col-span-5 h-2.5 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--card-border)]">
+              <div class="h-full rounded-full" style="width: ${pct.toFixed(0)}%; background: ${barColor};"></div>
+            </div>
+            <div class="col-span-3 text-right font-mono tabular-nums" style="color: ${barColor};">
+              ${l.raw >= 0 ? "+" : ""}${l.raw.toFixed(1)} (${contrib >= 0 ? "+" : ""}${contrib.toFixed(1)})
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      box.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-base font-bold text-[var(--foreground)]">
+                二、同股 1v1 深度法证拆解：${s.name}（${s.ticker}）
+              </h2>
+              <span class="text-xs px-2 py-0.5 rounded-full tone-neutral">${s.categoryLabel}</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">${s.exDivNote}</p>
+          </div>
+          <div class="text-xs tabular-nums px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] shrink-0">
+            T0 基准 <strong>${s.t0Price.toFixed(2)} 元</strong> · 当前回填 <strong>${lp.toFixed(2)} 元</strong>
+            (${retPct >= 0 ? "+" : ""}${retPct.toFixed(2)}%)
+          </div>
+        </div>
+
+        <div class="rounded-lg px-3.5 py-2.5 tone-warning text-xs">
+          <strong>核心胜负分歧：</strong>${s.coreConflict}
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Left: Framework A -->
+          <div class="rounded-xl p-4 bg-[var(--content)] border border-[var(--border)] space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-[var(--foreground)]">框架 A · signal-triage（产业链四门）</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full tone-a font-semibold">${s.frameworkA.statusLabel} · 初始仓位 ${Math.round(s.frameworkA.weight * 100)}%</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="rounded-lg p-2.5 bg-[var(--card)] border border-[var(--card-border)]">
+                <div class="text-[var(--muted-foreground)]">3 个月方向定性</div>
+                <div class="font-bold text-[var(--foreground)] mt-0.5">${s.frameworkA.callLabel}</div>
+              </div>
+              <div class="rounded-lg p-2.5 bg-[var(--card)] border border-[var(--card-border)]">
+                <div class="text-[var(--muted-foreground)]">目标价格区间</div>
+                <div class="font-bold text-[var(--foreground)] mt-0.5 tabular-nums">${s.frameworkA.priceRange[0]}–${s.frameworkA.priceRange[1]} 元 (${s.frameworkA.pctRange[0] > 0 ? "+" : ""}${s.frameworkA.pctRange[0]}%~${s.frameworkA.pctRange[1] > 0 ? "+" : ""}${s.frameworkA.pctRange[1]}%)</div>
+              </div>
+            </div>
+            <div class="text-xs space-y-1.5">
+              <div class="font-semibold text-[var(--foreground)]">核心依据（S/A 级硬锚）</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">${s.frameworkA.rationale}</p>
+            </div>
+            <div class="rounded-lg p-2.5 tone-error text-xs">
+              <strong>🛑 框架 A 证伪红线：</strong>${s.frameworkA.redline}
+            </div>
+          </div>
+
+          <!-- Right: Framework B -->
+          <div class="rounded-xl p-4 bg-[var(--content)] border border-[var(--border)] space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-[var(--foreground)]">框架 B · a-share-power-game（权力博弈）</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full tone-b font-semibold">
+                总分 ${s.frameworkB.score >= 0 ? "+" : ""}${s.frameworkB.score.toFixed(2)} · 仓位 ${Math.round(s.frameworkB.weight * 100)}%
+              </span>
+            </div>
+            ${s.frameworkB.veto ? `
+              <div class="rounded-lg p-2.5 tone-error text-xs font-semibold">
+                ⛔ 触发一票否决清单：${s.frameworkB.veto}
+              </div>
+            ` : ""}
+            <div class="rounded-lg p-3 bg-[var(--card)] border border-[var(--card-border)] space-y-2">
+              <div class="flex items-center justify-between text-xs font-semibold text-[var(--foreground)] pb-1 border-b border-[var(--card-border)]">
+                <span>7 层加权得分拆解（score_calc.py 核验）</span>
+                <span class="font-mono">${s.frameworkB.zone}</span>
+              </div>
+              ${layerBars}
+            </div>
+            <div class="text-xs space-y-1">
+              <div class="font-semibold text-[var(--foreground)]">权力结构定性与目标区间（${s.frameworkB.priceRange[0]}–${s.frameworkB.priceRange[1]} 元）</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">${s.frameworkB.rationale}</p>
+            </div>
+            <div class="rounded-lg p-2.5 tone-neutral text-xs text-[var(--foreground)]">
+              <strong>⚖️ 交易与止损纪律：</strong>${s.frameworkB.stopRule}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRefreshRules() {
+      document.getElementById("refresh-rules-body").innerHTML = AB_DATA.refreshRules.map(r => `
+        <tr>
+          <td class="py-2.5 px-3 font-semibold text-[var(--foreground)]">${r.event}</td>
+          <td class="py-2.5 px-3 font-mono text-[var(--muted-foreground)]">${r.window}</td>
+          <td class="py-2.5 px-3 text-[var(--foreground)]">${r.actionA}</td>
+          <td class="py-2.5 px-3 text-[var(--foreground)]">${r.actionB}</td>
+        </tr>
+      `).join("");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast-msg");
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 3500);
+    }
+
+    function renderAll() {
+      computeScoreboard();
+      renderFilters();
+      renderArena();
+      renderDeepCompare();
+    }
+
+    document.getElementById("btn-reset-prices").addEventListener("click", () => {
+      AB_DATA.stocks.forEach(s => { state.livePrices[s.id] = s.t0Price; });
+      savePrices();
+      renderAll();
+      showToast("已重置全部 8 只股票至 T0（12/17）基准收盘价");
+    });
+
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        prices: state.livePrices,
+        results: AB_DATA.stocks.map(s => {
+          const lp = state.livePrices[s.id];
+          return {
+            ticker: s.ticker,
+            name: s.name,
+            t0Price: s.t0Price,
+            livePrice: lp,
+            returnPct: Number((((lp - s.t0Price) / s.t0Price) * 100).toFixed(2)),
+            frameworkA: evalStockFramework(s, "frameworkA", lp),
+            frameworkB: evalStockFramework(s, "frameworkB", lp)
+          };
+        })
+      };
+      const text = JSON.stringify(payload, null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("已复制当前评测 JSON 到剪贴板")).catch(() => showToast("复制受限，请直接查看控制台"));
+      } else {
+        showToast("已生成评测快照");
+      }
+    });
+
+    loadSavedPrices();
+    renderRefreshRules();
+    renderAll();
+  </script>
+</body>
+</html>

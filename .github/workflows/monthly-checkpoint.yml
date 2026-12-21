@@ -1,0 +1,49 @@
+name: A股 AI 双框架月度大考 (1/18 · 2/18 · 3/18)
+
+on:
+  schedule:
+    # UTC 12:00 on Jan 18, Feb 18, Mar 18 = Asia/Shanghai 20:00
+    - cron: '0 12 18 1,2,3 *'
+  workflow_dispatch:
+    inputs:
+      checkpoint:
+        description: 'Checkpoint ID (e.g. T+1M, T+2M, T+3M)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  monthly-checkpoint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run monthly A/B checkpoint evaluation
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "${{ github.event.inputs.checkpoint }}" ]; then
+            python3 scripts/run_monthly_checkpoint.py --checkpoint "${{ github.event.inputs.checkpoint }}"
+          else
+            python3 scripts/run_monthly_checkpoint.py
+          fi
+
+      - name: Commit and push checkpoint scorecard
+        run: |
+          git config user.name "ai-ab-tracker-bot"
+          git config user.email "ai-ab-tracker-bot@users.noreply.github.com"
+          git add data/ reports/ docs/ README.md
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(checkpoint): monthly A/B scorecard $(TZ=Asia/Shanghai date +%Y-%m-%d)"
+            git push
+          fi

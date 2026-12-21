@@ -1,0 +1,37 @@
+name: AI 供应链每月10日台系月报巡检
+
+on:
+  schedule:
+    # UTC 12:00 on 10th of each month = Asia/Shanghai 20:00
+    - cron: '0 12 10 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  monthly-supplychain:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Fetch TWSE MOPS AI supply-chain monthly revenues
+        run: python3 scripts/run_monthly_supplychain.py
+
+      - name: Commit and push supply-chain report
+        run: |
+          git config user.name "ai-ab-tracker-bot"
+          git config user.email "ai-ab-tracker-bot@users.noreply.github.com"
+          git add data/ reports/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(supplychain): update TWSE monthly revenue $(TZ=Asia/Shanghai date +%Y-%m-%d)"
+            git push
+          fi

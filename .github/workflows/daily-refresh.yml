@@ -29,6 +29,9 @@ jobs:
       - name: Run daily A/B benchmark refresh
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
         run: |
           if [ "${{ github.event.inputs.force }}" = "true" ]; then
             python3 scripts/run_daily_refresh.py --force

@@ -29,6 +29,9 @@ jobs:
       - name: Run monthly A/B checkpoint evaluation
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
         run: |
           if [ -n "${{ github.event.inputs.checkpoint }}" ]; then
             python3 scripts/run_monthly_checkpoint.py --checkpoint "${{ github.event.inputs.checkpoint }}"

@@ -4,10 +4,13 @@
 import datetime
 import json
 import os
+import sys
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from send_email import send_report_email  # noqa: E402
 HIST_PATH = ROOT / "data" / "monthly_supplychain_history.json"
 LOG_MD_PATH = ROOT / "reports" / "monthly_supplychain_log.md"
 
@@ -109,6 +112,8 @@ def main() -> int:
     if gh_summary:
         with open(gh_summary, "a", encoding="utf-8") as sf:
             sf.write(md_text)
+
+    send_report_email(f"【台系月报巡检】{period_iso} AI供应链7大龙头法定营收与A股映射", md_text)
 
     print(f"OK: TWSE {period_iso} monthly revenue logged ({len(parsed)}/7 bellwethers).")
     return 0

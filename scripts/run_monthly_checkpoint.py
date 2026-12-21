@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from run_daily_refresh import LEDGER_PATH, T0_INDICES, render_markdown_views, run_daily  # noqa: E402
+from send_email import send_report_email  # noqa: E402
 
 REPORTS_DIR = ROOT / "reports"
 README_PATH = ROOT / "README.md"
@@ -124,6 +125,8 @@ def main() -> int:
     if gh_summary:
         with open(gh_summary, "a", encoding="utf-8") as sf:
             sf.write(cp_md + "\n")
+
+    send_report_email(f"【月度大考 {cp_id}】A股AI双框架裁决 ({trade_date})：{winner}", cp_md)
 
     print(f"CHECKPOINT {cp_id} COMPLETE: {summary_line}")
     return 0

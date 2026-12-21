@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from fetch_eastmoney import fetch_all_telemetry  # noqa: E402
 from fetch_quotes import fetch_all_quotes  # noqa: E402
+from send_email import send_report_email  # noqa: E402
 
 LEDGER_PATH = ROOT / "data" / "ab_benchmark_ledger.json"
 README_PATH = ROOT / "README.md"
@@ -484,6 +485,15 @@ def run_daily(force: bool = False) -> dict:
     if gh_summary:
         with open(gh_summary, "a", encoding="utf-8") as sf:
             sf.write(daily_md + "\n")
+
+    # Send daily close email report (skipped gracefully if SMTP_PASS secret not configured)
+    alert_prefix = f"[⚠️{len(alerts)}警报] " if alerts else ""
+    subj = (
+        f"{alert_prefix}A股AI双框架日报 {trade_date} | "
+        f"A:{nav_a:.4f}({entry['framework_a']['cum_ret_pct']:+.2f}%) "
+        f"vs B:{nav_b:.4f}({entry['framework_b']['cum_ret_pct']:+.2f}%)"
+    )
+    send_report_email(subj, daily_md)
 
     print(
         f"OK: Logged {trade_date} | A={nav_a:.4f} ({entry['framework_a']['cum_ret_pct']:+.2f}%) "

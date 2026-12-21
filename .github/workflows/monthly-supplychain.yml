@@ -22,6 +22,10 @@ jobs:
           python-version: '3.11'
 
       - name: Fetch TWSE MOPS AI supply-chain monthly revenues
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
         run: python3 scripts/run_monthly_supplychain.py
 
       - name: Commit and push supply-chain report

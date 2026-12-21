@@ -4,8 +4,40 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2026Q4–2027Q1 双方法论实盘 A/B 对照盲测驾驶舱</title>
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
+    :root {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-4: #7c3aed;
+    }
+    html.dark {
+      --background: #0b1120;
+      --content: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --card-border: #263449;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --primary: #60a5fa;
+      --primary-foreground: #0b1120;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #60a5fa;
+      --chart-4: #c084fc;
+    }
     * { box-sizing: border-box; }
     body {
       background-color: var(--background);
@@ -108,6 +140,12 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <span id="cloud-sync-badge" class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold tone-success">
+            云端同步中...
+          </span>
+          <button id="btn-theme-toggle" type="button" class="pill-btn px-3 py-1.5 rounded-lg text-xs font-medium">
+            🌙 切换暗色
+          </button>
           <button id="btn-reset-prices" type="button" class="pill-btn px-3 py-1.5 rounded-lg text-xs font-medium">
             重置为 T0 基准价
           </button>
@@ -183,6 +221,25 @@
         </div>
       </div>
     </header>
+
+    <!-- ==================== LIVE NAV CURVE & CLOUD ALERTS ==================== -->
+    <section id="cloud-nav-section" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold text-[var(--foreground)]">云端实时净值走势（框架 A vs 框架 B vs 沪深 300）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">每日 18:30 GitHub Actions 自动追加收盘点位，支持手机浏览器直接访问</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-xs text-[var(--muted-foreground)]">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 inline-block" style="background: var(--chart-1);"></span>框架 A</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 inline-block" style="background: var(--chart-4);"></span>框架 B</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 border-t border-dashed inline-block" style="border-color: var(--muted-foreground);"></span>沪深 300</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div id="nav-chart-box" class="lg:col-span-7 w-full overflow-x-auto thin-scroll rounded-lg bg-[var(--content)] border border-[var(--card-border)] p-3"></div>
+        <div id="cloud-alerts-box" class="lg:col-span-5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] p-3.5 space-y-2 text-xs"></div>
+      </div>
+    </section>
 
     <!-- ==================== SECTION 1: 8-STOCK 1v1 RANGE ARENA ==================== -->
     <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
@@ -634,7 +691,7 @@
     };
 
     /* CLOUD_SNAPSHOT_START */
-    const CLOUD_SNAPSHOT = {"tradeDate": "2026-12-21", "prices": {"sieyuan": 105.36, "wus": 80.66, "fii": 38.99, "desaysv": 81.38, "innolight": 445.58, "victory": 128.54, "cambricon": 916.45, "envicool": 34.51}, "navA": 1.002, "navB": 1.0007};
+    const CLOUD_SNAPSHOT = {"tradeDate": "2026-12-21", "prices": {"sieyuan": 105.36, "wus": 80.66, "fii": 38.99, "desaysv": 81.38, "innolight": 445.58, "victory": 128.54, "cambricon": 916.45, "envicool": 34.51}, "navA": 1.002, "navB": 1.0007, "mddA": -0.54, "mddB": -0.17, "alerts": ["🔥 **高两融拥挤警示**：胜宏科技 (`300476.SZ`) 融资占流通市值 `8.23%`（融资余额 `92.2亿`，2026-12-18）。", "🔥 **高两融拥挤警示**：英维克 (`002837.SZ`) 融资占流通市值 `7.43%`（融资余额 `28.9亿`，2026-12-18）。"], "navHistory": [{"date": "2026-12-17", "navA": 1.0, "navB": 1.0, "csi": 1.0}, {"date": "2026-12-18", "navA": 0.9946, "navB": 0.9983, "csi": 0.9995}, {"date": "2026-12-21", "navA": 1.002, "navB": 1.0007, "csi": 0.9987}]};
     /* CLOUD_SNAPSHOT_END */
 
     function loadSavedPrices() {
@@ -1056,7 +1113,79 @@
       }
     });
 
+    function renderCloudNavAndAlerts() {
+      if (typeof CLOUD_SNAPSHOT === "undefined" || !CLOUD_SNAPSHOT) return;
+      const badge = document.getElementById("cloud-sync-badge");
+      if (badge) badge.textContent = `☁️ 云端已同步 ${CLOUD_SNAPSHOT.tradeDate}`;
+
+      const alertsBox = document.getElementById("cloud-alerts-box");
+      if (alertsBox) {
+        const list = CLOUD_SNAPSHOT.alerts || [];
+        const itemsHtml = list.length
+          ? list.map(a => `<li class="leading-relaxed text-[var(--foreground)]">${a.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, '<code class="font-mono">$1</code>')}</li>`).join("")
+          : '<li class="text-[var(--muted-foreground)]">今日 8 只对照股无触发止损线或高危公告。</li>';
+        alertsBox.innerHTML = `
+          <div class="font-bold text-[var(--foreground)]">最新云端风险警报与 17:00 公告（${CLOUD_SNAPSHOT.tradeDate}）</div>
+          <ul class="list-disc pl-4 space-y-1.5">${itemsHtml}</ul>
+        `;
+      }
+
+      const chartBox = document.getElementById("nav-chart-box");
+      const hist = (CLOUD_SNAPSHOT.navHistory || []);
+      if (!chartBox || hist.length < 2) {
+        if (chartBox) chartBox.innerHTML = '<div class="text-xs text-[var(--muted-foreground)] py-6 text-center">等待更多交易日点位绘制净值曲线...</div>';
+        return;
+      }
+      const W = 560, H = 190, padL = 48, padR = 20, padT = 18, padB = 28;
+      const vals = hist.flatMap(d => [d.navA, d.navB, d.csi]);
+      const minV = Math.min(...vals, 0.99) - 0.004;
+      const maxV = Math.max(...vals, 1.01) + 0.004;
+      const span = Math.max(0.01, maxV - minV);
+      const sx = i => padL + (i / (hist.length - 1)) * (W - padL - padR);
+      const sy = v => padT + ((maxV - v) / span) * (H - padT - padB);
+      const poly = key => hist.map((d, i) => `${sx(i).toFixed(1)},${sy(d[key]).toFixed(1)}`).join(" ");
+      const y1 = sy(1.0);
+      const ticks = [maxV, 1.0, minV];
+      const grid = ticks.map(v => `
+        <line x1="${padL}" y1="${sy(v).toFixed(1)}" x2="${W - padR}" y2="${sy(v).toFixed(1)}" stroke="var(--border)" stroke-width="1" stroke-dasharray="${Math.abs(v - 1.0) < 0.0001 ? "4 3" : "2 4"}" />
+        <text x="${padL - 6}" y="${(sy(v) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--muted-foreground)">${v.toFixed(3)}</text>
+      `).join("");
+      const xLabels = [0, hist.length - 1].map(idx => `
+        <text x="${sx(idx).toFixed(1)}" y="${H - 6}" text-anchor="${idx === 0 ? "start" : "end"}" font-size="11" fill="var(--muted-foreground)">${hist[idx].date}</text>
+      `).join("");
+      const last = hist[hist.length - 1];
+      chartBox.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[460px] h-auto block">
+          ${grid}
+          <polyline fill="none" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="4 3" points="${poly("csi")}" />
+          <polyline fill="none" stroke="var(--chart-4)" stroke-width="2.5" points="${poly("navB")}" />
+          <polyline fill="none" stroke="var(--chart-1)" stroke-width="2.5" points="${poly("navA")}" />
+          <circle cx="${sx(hist.length - 1).toFixed(1)}" cy="${sy(last.navA).toFixed(1)}" r="4" fill="var(--chart-1)" />
+          <circle cx="${sx(hist.length - 1).toFixed(1)}" cy="${sy(last.navB).toFixed(1)}" r="4" fill="var(--chart-4)" />
+          ${xLabels}
+        </svg>
+      `;
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem("ab_theme_pref");
+      const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.classList.toggle("dark", dark);
+      const btn = document.getElementById("btn-theme-toggle");
+      if (btn) {
+        btn.textContent = dark ? "☀️ 切换亮色" : "🌙 切换暗色";
+        btn.addEventListener("click", () => {
+          const next = !document.documentElement.classList.contains("dark");
+          document.documentElement.classList.toggle("dark", next);
+          localStorage.setItem("ab_theme_pref", next ? "dark" : "light");
+          btn.textContent = next ? "☀️ 切换亮色" : "🌙 切换暗色";
+        });
+      }
+    }
+
+    initTheme();
     loadSavedPrices();
+    renderCloudNavAndAlerts();
     renderRefreshRules();
     renderAll();
   </script>

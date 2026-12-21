@@ -94,8 +94,9 @@ def markdown_to_email_html(md: str, title: str) -> str:
         '<body style="margin:0;padding:16px;background:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;">'
         '<div style="max-width:760px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:20px;">'
         + "\n".join(out)
-        + '<div style="margin-top:20px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:11px;color:#64748b;">'
-        + f'自动发送自 GitHub Actions 云端追踪仓库 (ai-ab-tracker-2027) · {html.escape(title)} · 仅供方法论实证参考，不构成投资建议。'
+        + '<div style="margin-top:20px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:12px;color:#475569;">'
+        + '🔗 <strong>在线交互驾驶舱：</strong><a href="https://wangzilong19950329-spec.github.io/ai-ab-tracker-2027/" style="color:#2563eb;">https://wangzilong19950329-spec.github.io/ai-ab-tracker-2027/</a><br/>'
+        + f'<span style="font-size:11px;color:#64748b;">自动发送自 GitHub Actions 云端追踪仓库 (ai-ab-tracker-2027) · {html.escape(title)} · 仅供方法论实证参考，不构成投资建议。</span>'
         + "</div></div></body></html>"
     )
 

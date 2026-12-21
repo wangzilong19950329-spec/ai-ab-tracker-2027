@@ -127,6 +127,25 @@ def update_dashboard_html(trade_date: str, quotes: dict, ledger: dict) -> None:
         "prices": cloud_prices,
         "navA": ledger["portfolios"]["framework_a"]["current_nav"],
         "navB": ledger["portfolios"]["framework_b"]["current_nav"],
+        "mddA": ledger["portfolios"]["framework_a"].get("max_drawdown_pct", 0.0),
+        "mddB": ledger["portfolios"]["framework_b"].get("max_drawdown_pct", 0.0),
+        "alerts": (ledger["refresh_log"][-1].get("alerts") or [])[:8],
+        "navHistory": [
+            {
+                "date": "2026-12-17",
+                "navA": 1.0,
+                "navB": 1.0,
+                "csi": 1.0,
+            }
+        ] + [
+            {
+                "date": x["date"],
+                "navA": x["framework_a"]["nav"],
+                "navB": x["framework_b"]["nav"],
+                "csi": round(x["market"]["csi300_close"] / T0_INDICES["000300.SH"], 4),
+            }
+            for x in ledger.get("refresh_log", [])
+        ],
     }
     marker_start = "/* CLOUD_SNAPSHOT_START */"
     marker_end = "/* CLOUD_SNAPSHOT_END */"
@@ -243,6 +262,7 @@ def render_markdown_views(ledger: dict, latest: dict) -> tuple[str, str]:
 
     readme = f"""# 2026Q4–2027Q1 A 股 AI 双方法论实盘 A/B 盲测云端追踪
 
+> **在线实时交互看板**：https://wangzilong19950329-spec.github.io/ai-ab-tracker-2027/  
 > **最新自动刷新**：`{latest['date']}`（GitHub Actions 云端自动运行，Mac 关机照跑不误）  
 > **基准锁定日**：`2026-12-18`（锚定 `12/17` 收盘价；静态预测 `frozen_t0_predictions` 永不篡改，Git 永久留痕防作弊）  
 > **免责声明**：本仓库用于投资方法论实证研究与纪律追踪，不构成具体证券投资建议。

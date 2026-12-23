@@ -26,7 +26,7 @@
     "framework_a": {
       "name": "signal-triage 产业链基本面×四门框架",
       "initial_nav": 1.0,
-      "current_nav": 0.9706,
+      "current_nav": 0.946,
       "initial_equity_weight": 0.65,
       "initial_cash_weight": 0.35,
       "positions": {
@@ -64,12 +64,12 @@
           "entry_price": 35.43
         }
       },
-      "max_drawdown_pct": -3.13
+      "max_drawdown_pct": -5.59
     },
     "framework_b": {
       "name": "a-share-power-game 权力结构博弈7层框架",
       "initial_nav": 1.0,
-      "current_nav": 0.9939,
+      "current_nav": 0.9898,
       "initial_equity_weight": 0.2,
       "initial_cash_weight": 0.8,
       "positions": {
@@ -116,7 +116,7 @@
           "veto": "估值/1月预告缺口闸门"
         }
       },
-      "max_drawdown_pct": -0.68
+      "max_drawdown_pct": -1.09
     }
   },
   "frozen_t0_predictions": [
@@ -938,6 +938,252 @@
         "max_drawdown_pct": -0.68,
         "range_hits": 4,
         "dir_hits": 6,
+        "actions": "维持 20% 仓位（严守 8%–10% 止损与 +20% 止盈纪律）"
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "market": {
+        "csi300_close": 3929.45,
+        "csi300_chg_pct": -0.68,
+        "star50_close": 1246.21,
+        "star50_chg_pct": -2.67,
+        "quote_source": "qt.gtimg.cn"
+      },
+      "stocks": {
+        "002028.SZ": {
+          "name": "思源电气",
+          "close": 99.03,
+          "adj_price": 99.23,
+          "daily_chg_pct": -2.13,
+          "cum_ret_pct": -2.53,
+          "turnover_yi": 8.76,
+          "eval_a": {
+            "ret_pct": -2.53,
+            "in_range": false,
+            "dir_hit": false
+          },
+          "eval_b": {
+            "ret_pct": -2.53,
+            "in_range": true,
+            "dir_hit": true
+          },
+          "b_stop_alert": null
+        },
+        "002463.SZ": {
+          "name": "沪电股份",
+          "close": 67.95,
+          "adj_price": 67.95,
+          "daily_chg_pct": -6.92,
+          "cum_ret_pct": -17.77,
+          "turnover_yi": 57.74,
+          "eval_a": {
+            "ret_pct": -17.77,
+            "in_range": false,
+            "dir_hit": false
+          },
+          "eval_b": {
+            "ret_pct": -17.77,
+            "in_range": false,
+            "dir_hit": false
+          },
+          "b_stop_alert": "触发-10%无条件止损"
+        },
+        "601138.SH": {
+          "name": "工业富联",
+          "close": 36.44,
+          "adj_price": 36.44,
+          "daily_chg_pct": -2.62,
+          "cum_ret_pct": -5.79,
+          "turnover_yi": 28.32,
+          "eval_a": {
+            "ret_pct": -5.79,
+            "in_range": false,
+            "dir_hit": false
+          },
+          "eval_b": {
+            "ret_pct": -5.79,
+            "in_range": false,
+            "dir_hit": false
+          },
+          "b_stop_alert": null
+        },
+        "002920.SZ": {
+          "name": "德赛西威",
+          "close": 79.32,
+          "adj_price": 79.32,
+          "daily_chg_pct": -2.83,
+          "cum_ret_pct": -0.8,
+          "turnover_yi": 4.46,
+          "eval_a": {
+            "ret_pct": -0.8,
+            "in_range": false,
+            "dir_hit": false
+          },
+          "eval_b": {
+            "ret_pct": -0.8,
+            "in_range": false,
+            "dir_hit": false
+          },
+          "b_stop_alert": null
+        },
+        "300308.SZ": {
+          "name": "中际旭创",
+          "close": 375.83,
+          "adj_price": 375.83,
+          "daily_chg_pct": -6.38,
+          "cum_ret_pct": -17.94,
+          "turnover_yi": 175.47,
+          "eval_a": {
+            "ret_pct": -17.94,
+            "in_range": false,
+            "dir_hit": false
+          },
+          "eval_b": {
+            "ret_pct": -17.94,
+            "in_range": false,
+            "dir_hit": false
+          },
+          "b_stop_alert": null
+        },
+        "300476.SZ": {
+          "name": "胜宏科技",
+          "close": 114.1,
+          "adj_price": 114.1,
+          "daily_chg_pct": -5.19,
+          "cum_ret_pct": -13.23,
+          "turnover_yi": 29.44,
+          "eval_a": {
+            "ret_pct": -13.23,
+            "in_range": true,
+            "dir_hit": true
+          },
+          "eval_b": {
+            "ret_pct": -13.23,
+            "in_range": true,
+            "dir_hit": true
+          },
+          "b_stop_alert": null
+        },
+        "688256.SH": {
+          "name": "寒武纪",
+          "close": 895.0,
+          "adj_price": 895.0,
+          "daily_chg_pct": -0.56,
+          "cum_ret_pct": -5.5,
+          "turnover_yi": 66.31,
+          "eval_a": {
+            "ret_pct": -5.5,
+            "in_range": true,
+            "dir_hit": true
+          },
+          "eval_b": {
+            "ret_pct": -5.5,
+            "in_range": true,
+            "dir_hit": true
+          },
+          "b_stop_alert": null
+        },
+        "002837.SZ": {
+          "name": "英维克",
+          "close": 31.07,
+          "adj_price": 31.07,
+          "daily_chg_pct": -4.63,
+          "cum_ret_pct": -12.31,
+          "turnover_yi": 7.73,
+          "eval_a": {
+            "ret_pct": -12.31,
+            "in_range": true,
+            "dir_hit": true
+          },
+          "eval_b": {
+            "ret_pct": -12.31,
+            "in_range": true,
+            "dir_hit": true
+          },
+          "b_stop_alert": null
+        }
+      },
+      "margins": {
+        "002028.SZ": {
+          "date": "2026-12-22",
+          "rzye_yi": 5.56,
+          "rzjme_yi": 0.19,
+          "rqye_yi": 0.16,
+          "float_pct": 0.89
+        },
+        "002463.SZ": {
+          "date": "2026-12-22",
+          "rzye_yi": 38.12,
+          "rzjme_yi": -0.22,
+          "rqye_yi": 0.16,
+          "float_pct": 2.7
+        },
+        "601138.SH": {
+          "date": "2026-12-22",
+          "rzye_yi": 58.46,
+          "rzjme_yi": -0.38,
+          "rqye_yi": 0.12,
+          "float_pct": 0.79
+        },
+        "002920.SZ": {
+          "date": "2026-12-22",
+          "rzye_yi": 12.18,
+          "rzjme_yi": -0.04,
+          "rqye_yi": 0.05,
+          "float_pct": 2.5
+        },
+        "300308.SZ": {
+          "date": "2026-12-22",
+          "rzye_yi": 160.4,
+          "rzjme_yi": -3.51,
+          "rqye_yi": 0.74,
+          "float_pct": 3.62
+        },
+        "300476.SZ": {
+          "date": "2026-12-22",
+          "rzye_yi": 89.78,
+          "rzjme_yi": -2.35,
+          "rqye_yi": 0.23,
+          "float_pct": 8.62
+        },
+        "688256.SH": {
+          "date": "2026-12-22",
+          "rzye_yi": 129.46,
+          "rzjme_yi": -2.43,
+          "rqye_yi": 0.74,
+          "float_pct": 2.29
+        },
+        "002837.SZ": {
+          "date": "2026-12-22",
+          "rzye_yi": 28.58,
+          "rzjme_yi": -0.17,
+          "rqye_yi": 0.11,
+          "float_pct": 7.73
+        }
+      },
+      "alerts": [
+        "🛑 **框架 B 硬止损触发**：沪电股份 (`002463.SZ`) 累计跌 `-17.77%`，触及 `-10%` 止损红线！",
+        "⚠️ **框架 A 持仓深跌核查**：沪电股份 (`002463.SZ`) 累计跌 `-17.77%`，请核查证伪红线。",
+        "⚠️ **框架 A 持仓深跌核查**：中际旭创 (`300308.SZ`) 累计跌 `-17.94%`，请核查证伪红线。",
+        "🔥 **高两融拥挤警示**：胜宏科技 (`300476.SZ`) 融资占流通市值 `8.62%`（融资余额 `89.8亿`，2026-12-22）。",
+        "🔥 **高两融拥挤警示**：英维克 (`002837.SZ`) 融资占流通市值 `7.73%`（融资余额 `28.6亿`，2026-12-22）。"
+      ],
+      "ai_commentary": null,
+      "framework_a": {
+        "nav": 0.946,
+        "cum_ret_pct": -5.4,
+        "max_drawdown_pct": -5.59,
+        "range_hits": 3,
+        "dir_hits": 3,
+        "actions": "维持 65% 仓位（按证伪红线与 AND-Gate 监控）"
+      },
+      "framework_b": {
+        "nav": 0.9898,
+        "cum_ret_pct": -1.02,
+        "max_drawdown_pct": -1.09,
+        "range_hits": 4,
+        "dir_hits": 4,
         "actions": "维持 20% 仓位（严守 8%–10% 止损与 +20% 止盈纪律）"
       }
     }
